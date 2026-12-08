@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05090e">
+  <meta name="description" content="Air Harp — play a glowing harp by sweeping your hands through the air in front of your camera.">
+  <title>Air Harp</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d13'/%3E%3Cpath d='M20 12v40M32 12v40M44 12v40' stroke='%23f3c77a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" id="stage" tabindex="-1" aria-label="Air harp performance stage" aria-describedby="stage-instructions" inert>
+    <p class="sr-only" id="stage-instructions">Sweep an index finger across the ten strings to pluck them. Move faster for a louder note. You can also drag with a mouse or touch, or press the number keys 1 through 0 from left to right.</p>
+    <video id="camera" class="camera" playsinline muted aria-hidden="true"></video>
+    <div class="camera-wash" aria-hidden="true"></div>
+    <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+
+    <header class="hud">
+      <a class="brand" href="#" aria-label="How to play" title="How to play" id="brand">
+        <svg class="brand-icon" viewBox="0 0 28 32" aria-hidden="true">
+          <path d="M3 2c0 8 8 8 8 14S3 24 3 30M11 2c0 8 8 8 8 14s-8 8-8 14M19 2c0 8 8 8 8 14s-8 8-8 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Air <em>Harp</em></span>
+      </a>
+
+      <div class="hud-actions">
+        <span class="status-pill" id="status-pill" data-mode="idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text" aria-live="polite">Warming up</span>
+        </span>
+        <button class="icon-button" id="camera-button" type="button" aria-label="Pause camera" title="Pause camera">
+          <svg class="icon icon-camera" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 7.5h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="m14.5 11 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="icon-button" id="sound-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+          <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h4l5-4v13l-5-4H4v-5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M16 8.5c1.8 1.8 1.8 5.2 0 7M18.8 6c3.3 3.3 3.3 8.7 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h4l5-4v13l-5-4H4v-5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-button help-button" id="help-button" type="button" aria-label="How to play" title="How to play">
+          <span aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <p class="hint" id="hint">Sweep a fingertip through the strings</p>
+    <p class="key-hint">Keys <b>1</b>–<b>0</b> also play</p>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <section class="start-screen" id="start-screen" aria-labelledby="title">
+    <div class="start-glow start-glow-a" aria-hidden="true"></div>
+    <div class="start-glow start-glow-b" aria-hidden="true"></div>
+    <div class="start-field" aria-hidden="true">
+      <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+      <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+      <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span>
+      <span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+      <span style="--i:12"></span><span style="--i:13"></span>
+    </div>
+
+    <div class="start-top">
+      <span class="start-mark" aria-hidden="true">A</span>
+      <span class="start-edition">Camera instrument · No. 01</span>
+    </div>
+
+    <div class="start-content">
+      <p class="eyebrow">A camera instrument</p>
+      <h1 id="title"><span>Air</span><em>Harp</em></h1>
+      <p class="lede">Turn the space in front of you into a concert harp. Sweep your hands through ten strings of light and let the notes ring.</p>
+      <div class="start-actions">
+        <button class="begin-button" id="begin-button" type="button">
+          <span class="begin-label">Enter the air</span>
+          <span class="begin-arrow" aria-hidden="true">
+            <svg viewBox="0 0 30 12"><path d="M0 6h27M22 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+        </button>
+        <p class="start-status" id="start-status">Camera and sound begin after you enter.</p>
+      </div>
+    </div>
+
+    <div class="start-bottom">
+      <div class="feature-list" aria-label="Features">
+        <span>Hand tracking</span>
+        <span>Live synthesis</span>
+        <span>Runs locally</span>
+      </div>
+      <p class="privacy-note">Your camera feed is processed on this device and never leaves it.<br>Headphones recommended.</p>
+    </div>
+  </section>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <p class="eyebrow">How to play</p>
+      <button class="dialog-close" id="help-close" type="button" aria-label="Close help">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <h2 id="help-title">Make the air sing.</h2>
+    <p class="dialog-lede">The harp listens for the tip of each index finger. A sweep is a glissando; slower movements make softer notes.</p>
+    <div class="help-grid">
+      <article>
+        <span class="help-number">01</span>
+        <h3>Find your frame</h3>
+        <p>Stand an arm’s length from the camera and raise one or both hands into view.</p>
+      </article>
+      <article>
+        <span class="help-number">02</span>
+        <h3>Cross the strings</h3>
+        <p>Sweep an index finger left or right through the glowing lines. Each crossing plucks a note.</p>
+      </article>
+      <article>
+        <span class="help-number">03</span>
+        <h3>Shape the sound</h3>
+        <p>Move faster for a brighter, louder pluck. Two hands can play together.</p>
+      </article>
+    </div>
+    <div class="dialog-fallback">
+      <p><strong>No camera?</strong> Drag with a mouse or touch. Press <kbd>1</kbd>–<kbd>0</kbd> to play the strings from left to right.</p>
+      <p><strong>Privacy:</strong> video is analyzed locally in your browser and is never uploaded.</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "air-harp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser air harp played with webcam hand tracking and a live additive string synthesizer.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "webcam",
+    "hand-tracking",
+    "web-audio",
+    "mediapipe",
+    "harp"
+  ],
+  "license": "MIT"
+}
