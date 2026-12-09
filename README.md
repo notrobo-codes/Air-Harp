@@ -71,3 +71,6 @@ A recent Chrome, Edge, Firefox, or Safari with `getUserMedia`, WebAssembly, Web 
 - [Manrope](https://github.com/sharanda/manrope) — SIL Open Font License 1.1.
 
 See `vendor/NOTICE.md` for details. The application code is MIT licensed.
+
+update README.md 
+
