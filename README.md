@@ -7,9 +7,9 @@ Built with plain HTML, CSS, and JavaScript. Hand tracking runs locally with Medi
 ## Run it
 
 ```bash
-git clone notrobo-codes/Air-Harp.git    # clone the repositry 
-cd Air-Harp
-npm start
+https://github.com/notrobo-codes/Air-Harp.git   # Clone the repositry anywhere
+cd Air-Harp                                     # Go to the cloned folder
+npm start                                       # Start the harp
 ```
 
 Open **http://localhost:8080** and press **Enter the air**. Allow camera access when the browser asks. Node 18 or newer is required for `npm start`; set `PORT=8081 npm start` if port 8080 is busy.
