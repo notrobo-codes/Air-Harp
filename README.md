@@ -7,7 +7,8 @@ Built with plain HTML, CSS, and JavaScript. Hand tracking runs locally with Medi
 ## Run it
 
 ```bash
-cd air-harp
+git clone notrobo-codes/Air-Harp.git    # clone the repositry 
+cd Air-Harp
 npm start
 ```
 
