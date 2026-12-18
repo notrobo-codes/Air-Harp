@@ -74,4 +74,4 @@ A recent Chrome, Edge, Firefox, or Safari with `getUserMedia`, WebAssembly, Web 
 See `vendor/NOTICE.md` for details. The application code is MIT licensed.
 
 
-new features will be added soon 
+
